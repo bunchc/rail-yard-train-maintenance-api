@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Locomotive Maintenance Status API
-  version: 1.0.0
+  version: 1.0.1
   description: API to check the maintenance status of a locomotive.
 servers:
   - url: https://api.example.com/maintenance
