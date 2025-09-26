@@ -1,0 +1,93 @@
+openapi: 3.1.0
+info:
+  title: Locomotive Maintenance Status API
+  version: 1.0.0
+  description: API to check the maintenance status of a locomotive.
+servers:
+  - url: https://api.example.com/maintenance
+    description: Main server
+tags:
+  - name: Maintenance
+    description: Operations related to locomotive maintenance status
+paths:
+  /locomotives/{locomotiveId}/maintenance-status:
+    get:
+      summary: Get maintenance status of a locomotive
+      description: Retrieves the maintenance status for a specific locomotive.
+      operationId: getLocomotiveMaintenanceStatus
+      tags:
+        - Maintenance
+      parameters:
+        - name: locomotiveId
+          in: path
+          description: ID of the locomotive to check
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaintenanceStatus'
+        '400':
+          description: Invalid locomotive ID
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Locomotive not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    MaintenanceStatus:
+      type: object
+      properties:
+        locomotive_id:
+          type: string
+          format: uuid
+          description: Unique identifier of the locomotive.
+        status:
+          type: string
+          description: Current maintenance status.
+          enum:
+            - 'active'
+            - 'maintenance'
+            - 'inactive'
+        last_inspection_date:
+          type: string
+          format: date
+          description: Date of the last maintenance inspection.
+        next_inspection_date:
+          type: string
+          format: date
+          description: Date of the next scheduled maintenance inspection.
+      example:
+        locomotive_id: '123e4567-e89b-12d3-a456-426614174000'
+        status: 'active'
+        last_inspection_date: '2024-01-01'
+        next_inspection_date: '2025-01-01'
+    Error:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: Error code
+        message:
+          type: string
+          description: Error message
+      example:
+        code: 400
+        message: 'Invalid locomotive ID'
